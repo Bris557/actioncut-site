@@ -36,6 +36,10 @@ Docusaurus 3.8.1 (TypeScript, React 19) at the **repository root** — there is 
 - CSS is minified by `orderSafeCssMinifier` in `docusaurus.config.ts` (cssnano without `mergeRules`). Docusaurus' default merged rules across modules and moved one-class modifiers above their base in production only (invisible hero videos, faded How it works steps). Keep it, and still write a modifier that overrides its base as a two-class selector (`.video.on`).
 - Spec: `docs/superpowers/specs/2026-10-07-site-redesign-design.md`.
 
+## Deploy
+
+`scripts/deploy.sh` runs `npm test` and `npm run build`, uploads `build/` with rsync to the EC2 box `kidscode` (ssh alias, port 12039) into `/srv/actioncut/releases/<stamp>`, and switches the `/srv/actioncut/current` symlink; the last 5 releases are kept, `scripts/deploy.sh --rollback` goes back one. Caddy (Docker, `/opt/caddy`: `Caddyfile`, `compose.yaml`, Cloudflare Origin CA cert in `certs/`) serves it on 443, open only to Cloudflare IPs; DNS and TLS (Full strict) are on Cloudflare. Cache: `/assets/*` immutable, other files 5 min at the edge, pages `no-cache`, so a new APK under the same name shows up within minutes. Until 2026-11-23 the site was on AWS Amplify (app `app587`, deleted 2026-11-26).
+
 ## Releasing a new app version
 
 1. Replace `static/actioncut-latest.apk`.

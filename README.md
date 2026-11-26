@@ -7,6 +7,7 @@ npm install
 npm start          # dev server
 npm test           # unit tests
 npm run build      # static site in build/
+scripts/deploy.sh  # test, build and publish to actioncut.io (see CLAUDE.md → Deploy)
 ```
 
 ## Screenshots
